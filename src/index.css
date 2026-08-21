@@ -1,0 +1,218 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* Class-based dark mode: the theme provider toggles `.dark` on <html>. */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Roboto Mono', Menlo, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
+}
+
+/*
+ * Construction/business palette: neutral steel greys for structure, ochre amber for
+ * primary actions. Deliberately low-chroma so status colours stay the loudest thing
+ * on screen.
+ */
+:root {
+  color-scheme: light;
+  --radius: 6px;
+
+  --background: #f7f7f8;
+  --foreground: #1f2124;
+  --card: #ffffff;
+  --card-foreground: #1f2124;
+  --popover: #ffffff;
+  --popover-foreground: #1f2124;
+  --primary: #b45309;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f1f2;
+  --secondary-foreground: #3f3f46;
+  --muted: #f4f4f5;
+  --muted-foreground: #64646d;
+  --accent: #fff7ed;
+  --accent-foreground: #9a3412;
+  --destructive: #c81e1e;
+  --destructive-foreground: #ffffff;
+  --success: #047857;
+  --success-foreground: #ffffff;
+  --warning: #b45309;
+  --warning-foreground: #ffffff;
+  --info: #1d4ed8;
+  --info-foreground: #ffffff;
+  --border: #e4e4e7;
+  --input: #d9d9de;
+  --ring: #b45309;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1f2124;
+  --sidebar-accent: #fff7ed;
+  --sidebar-accent-foreground: #9a3412;
+  --sidebar-border: #e4e4e7;
+
+  --chart-1: #4c6280;
+  --chart-2: #b45309;
+  --chart-3: #6f8ba8;
+  --chart-4: #d5a14d;
+  --chart-5: #8a6a4b;
+  --chart-6: #5f7a6a;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: #18181b;
+  --foreground: #f4f4f5;
+  --card: #202024;
+  --card-foreground: #f4f4f5;
+  --popover: #26262b;
+  --popover-foreground: #f4f4f5;
+  --primary: #e08c1e;
+  --primary-foreground: #1a1206;
+  --secondary: #27272a;
+  --secondary-foreground: #e4e4e7;
+  --muted: #26262a;
+  --muted-foreground: #a5a5ae;
+  --accent: #3b2a16;
+  --accent-foreground: #fed7aa;
+  --destructive: #f26d6d;
+  --destructive-foreground: #260606;
+  --success: #34d399;
+  --success-foreground: #04231a;
+  --warning: #fbbf24;
+  --warning-foreground: #221704;
+  --info: #7ea6ff;
+  --info-foreground: #060f26;
+  --border: #35353b;
+  --input: #3f3f46;
+  --ring: #e08c1e;
+
+  --sidebar: #1c1c20;
+  --sidebar-foreground: #f4f4f5;
+  --sidebar-accent: #33260f;
+  --sidebar-accent-foreground: #fed7aa;
+  --sidebar-border: #303036;
+
+  --chart-1: #8fa9c9;
+  --chart-2: #e08c1e;
+  --chart-3: #6f8ba8;
+  --chart-4: #e6bd77;
+  --chart-5: #b99a7c;
+  --chart-6: #7fae97;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html,
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  /* Visible focus everywhere; components may override with ring utilities. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  ::placeholder {
+    color: var(--muted-foreground);
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Skip-link used by the app layout for keyboard users. */
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+  }
+
+  .skip-link:focus {
+    left: 0.5rem;
+    top: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius);
+    background-color: var(--card);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+}

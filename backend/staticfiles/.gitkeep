@@ -1,0 +1,2 @@
+# Collected static files land here (`manage.py collectstatic`). Kept in the tree so
+# WhiteNoise does not warn about a missing directory in development.
